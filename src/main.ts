@@ -1,6 +1,7 @@
 import { bootstrapApplication } from '@angular/platform-browser';
-import { appConfig } from './app/app.config';
-import { AppComponent } from './app/app.component';
+import { EmployeeListComponent } from './app/components/employee-list/employee-list.component';
+import { provideHttpClient } from '@angular/common/http';
 
-bootstrapApplication(AppComponent, appConfig)
-  .catch((err) => console.error(err));
+bootstrapApplication(EmployeeListComponent,{
+  providers:[provideHttpClient()]
+}).catch(err=>console.error(err));
